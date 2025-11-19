@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Test de Programación - Nivel CyberPunk ⚡</title>
+    <style>
+        /* Variables y Estilos Generales */
+        :root {
+            --color-bg: #03001c; /* Azul muy oscuro/Negro */
+            --color-primary: #00ff7f; /* Neón Verde/Fluor */
+            --color-secondary: #ff00ff; /* Neón Magenta */
+            --color-text: #e0f7fa; /* Blanco brillante */
+            --font-family-tech: 'Share Tech Mono', monospace;
+            --box-shadow-neon: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary), 0 0 40px rgba(0, 255, 127, 0.4);
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-family-tech);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            border: 2px solid var(--color-secondary);
+            border-radius: 10px;
+            box-shadow: 0 0 25px var(--color-secondary), inset 0 0 15px var(--color-secondary);
+            background-color: rgba(19, 0, 31, 0.5); /* Fondo semitransparente oscuro */
+            backdrop-filter: blur(5px);
+            animation: glitch 10s infinite alternate;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(1px, -1px); }
+            50% { transform: translate(-1px, 1px); }
+            75% { transform: translate(2px, -2px); }
+        }
+
+        /* Títulos */
+        h1 {
+            text-align: center;
+            color: var(--color-primary);
+            text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--color-secondary);
+            padding-bottom: 10px;
+        }
+
+        /* Preguntas */
+        .question-block {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-left: 5px solid var(--color-primary);
+            background-color: rgba(0, 255, 127, 0.05);
+        }
+
+        .question-block p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--color-text);
+        }
+
+        /* Opciones de Respuesta (Radio Buttons) */
+        label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        label:hover {
+            background-color: rgba(0, 255, 127, 0.2);
+            color: var(--color-primary);
+        }
+
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border: 2px solid var(--color-primary);
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            position: relative;
+            top: 2px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="radio"]:checked {
+            background-color: var(--color-primary);
+            box-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+        }
+
+        /* Botón de Enviar */
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            border: none;
+            background-color: var(--color-secondary);
+            color: var(--color-bg);
+            font-family: var(--font-family-tech);
+            font-size: 1.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 15px var(--color-secondary);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+            box-shadow: 0 0 20px var(--color-primary);
+        }
+
+        /* Resultado */
+        #resultado {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border: 3px double var(--color-primary);
+            border-radius: 8px;
+            background-color: rgba(255, 0, 255, 0.1);
+            min-height: 50px;
+        }
+
+        #resultado h2 {
+            color: var(--color-secondary);
+            text-shadow: 0 0 5px var(--color-secondary), 0 0 10px var(--color-secondary);
+            margin-top: 0;
+        }
+
+        #resultado p {
+            font-size: 1.4em;
+            color: var(--color-primary);
+        }
+
+        /* Integrantes */
+        .integrantes {
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-secondary);
+        }
+
+        .integrantes h3 {
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .integrantes ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .integrantes li {
+            color: var(--color-text);
+            padding: 5px 10px;
+            background-color: rgba(255, 0, 255, 0.1);
+            border-radius: 3px;
+            border: 1px dashed var(--color-secondary);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ // PROGRAMMER-CLASSIFICATION-MATRIX V3.1 </h1>
+    
+    <form id="quizForm">
+        
+        <div class="question-block">
+            <p>1. ¿Cómo manejas un error inesperado en tu código de producción?</p>
+            <label>
+                <input type="radio" name="q1" value="1"> Lo veo en los logs y lo corrijo inmediatamente.
+            </label>
+            <label>
+                <input type="radio" name="q1" value="3"> Configuro un sistema de monitoreo para que me alerte antes de que afecte a muchos usuarios.
+            </label>
+            <label>
+                <input type="radio" name="q1" value="5"> Ya implementé "circuit breakers" y un plan de contingencia automático.
+            </label>
+            <label>
+                <input type="radio" name="q1" value="0"> Pido ayuda a un compañero o busco la respuesta en Stack Overflow.
+            </label>
+        </div>
+
+        <div class="question-block">
+            <p>2. ¿Cuál es tu enfoque al iniciar un nuevo proyecto grande?</p>
+            <label>
+                <input type="radio" name="q2" value="1"> Empiezo a codificar la primera funcionalidad que me pidieron.
+            </label>
+            <label>
+                <input type="radio" name="q2" value="5"> Defino la arquitectura de microservicios, el CI/CD y los patrones de diseño.
+            </label>
+            <label>
+                <input type="radio" name="q2" value="3"> Creo una estructura de carpetas modular y configuro las dependencias básicas.
+            </label>
+            <label>
+                <input type="radio" name="q2" value="0"> Creo el archivo principal y el "Hola Mundo".
+            </label>
+        </div>
+
+        <div class="question-block">
+            <p>3. ¿Qué herramienta o concepto consideras fundamental para la calidad del código?</p>
+            <label>
+                <input type="radio" name="q3" value="5"> **Revisión de código** por pares y automatización de pruebas (Unitarias, Integración, E2E).
+            </label>
+            <label>
+                <input type="radio" name="q3" value="1"> Usar comentarios claros y nombrar bien las variables.
+            </label>
+            <label>
+                <input type="radio" name="q3" value="3"> Git para control de versiones y el uso de *linters* o formateadores.
+            </label>
+            <label>
+                <input type="radio" name="q3" value="0"> La herramienta que me deje compilar sin errores.
+            </label>
+        </div>
+
+        <div class="question-block">
+            <p>4. ¿Qué sabes sobre la optimización de bases de datos?</p>
+            <label>
+                <input type="radio" name="q4" value="5"> Sé diseñar esquemas, optimizar consultas complejas y configurar *sharding* o *clustering*.
+            </label>
+            <label>
+                <input type="radio" name="q4" value="1"> Sé hacer un **SELECT**, **INSERT** y **UPDATE** básicos.
+            </label>
+            <label>
+                <input type="radio" name="q4" value="3"> Uso índices para acelerar las búsquedas en las tablas grandes.
+            </label>
+            <label>
+                <input type="radio" name="q4" value="0"> Sé que tengo que guardar datos en algún lado.
+            </label>
+        </div>
+
+        <div class="question-block">
+            <p>5. ¿Cómo gestionas el conocimiento y las *releases* en tu equipo?</p>
+            <label>
+                <input type="radio" name="q5" value="5"> Documentación exhaustiva, *roadmaps*, **patrones de diseño** establecidos y gestión de riesgos.
+            </label>
+            <label>
+                <input type="radio" name="q5" value="1"> Reviso la rama principal de Git antes de subir mi código.
+            </label>
+            <label>
+                <input type="radio" name="q5" value="3"> Uso un sistema de tickets (como Jira) y sigo la metodología **Agile** (Scrum/Kanban).
+            </label>
+            <label>
+                <input type="radio" name="q5" value="0"> Le pregunto a mi líder qué tengo que hacer ese día.
+            </label>
+        </div>
+
+        <button type="submit">// ANALIZAR MATRIX //</button>
+    </form>
+    
+    <div id="resultado">
+        <h2>Esperando Conexión...</h2>
+        <p>Responde las 5 preguntas y haz clic en ANALIZAR MATRIX para determinar tu perfil.</p>
+    </div>
+
+    <div class="integrantes">
+        <h3>::: CÓDIGO_CREADO_POR :::</h3>
+        <ul>
+            <li>**Vilte Soledad**</li>
+            <li>**Castillo Irma**</li>
+            <li>**Murua Joel**</li>
+            <li>**Calapeña Yanina**</li>
+            <li>**Millan**</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    document.getElementById('quizForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Detener el envío normal del formulario
+
+        const form = event.target;
+        let score = 0;
+        let questionsAnswered = true;
+
+        // Iterar sobre las 5 preguntas
+        for (let i = 1; i <= 5; i++) {
+            const selectedOption = form.elements[`q${i}`].value;
+            
+            if (selectedOption) {
+                // Sumar el valor de la opción seleccionada al puntaje total
+                score += parseInt(selectedOption);
+            } else {
+                questionsAnswered = false;
+                break; // Detener si alguna pregunta no fue respondida
+            }
+        }
+
+        const resultadoDiv = document.getElementById('resultado');
+
+        if (!questionsAnswered) {
+            resultadoDiv.innerHTML = `
+                <h2>⛔ ERROR EN LA DATA ⛔</h2>
+                <p>Por favor, responde **todas** las preguntas para continuar con el análisis.</p>
+            `;
+            return;
+        }
+
+        // Definir el resultado basado en el puntaje
+        let nivel = "";
+        let descripcion = "";
+
+        if (score >= 20) {
+            nivel = "🔥 ARCHITECTO DE SISTEMAS 🔥";
+            descripcion = "Tu visión va más allá del código. Diseñas sistemas, lideras estrategias y tomas decisiones que definen el futuro tecnológico. Eres un verdadero estratega del código.";
+        } else if (score >= 15) {
+            nivel = "✨ PROGRAMADOR SENIOR ✨";
+            descripcion = "Dominas múltiples tecnologías, resuelves problemas complejos con elegancia y eres mentor de otros. Tu código es robusto, eficiente y escalable.";
+        } else if (score >= 10) {
+            nivel = "✅ PROGRAMADOR INTERMEDIO ✅";
+            descripcion = "Eres un contribuidor sólido. Entiendes los conceptos clave, utilizas control de versiones (Git) y puedes desarrollar funcionalidades completas con cierta autonomía.";
+        } else if (score >= 5) {
+            nivel = "⭐ PROGRAMADOR JUNIOR ⭐";
+            descripcion = "Conoces la sintaxis básica y los fundamentos. Puedes realizar tareas sencillas con supervisión y estás aprendiendo activamente de un mentor o documentación.";
+        } else {
+            nivel = "🔰 PROGRAMADOR PRINCIPIANTE / NOVATO 🔰";
+            descripcion = "Estás dando tus primeros pasos. Acabas de empezar a aprender la lógica de programación y la sintaxis básica. ¡Sigue explorando este increíble mundo!";
+        }
+
+        // Mostrar el resultado
+        resultadoDiv.innerHTML = `
+            <h2>// CLASIFICACIÓN OBTENIDA //</h2>
+            <p class="nivel-texto">${nivel}</p>
+            <p style="font-size: 1em; color: var(--color-text);">${descripcion}</p>
+        `;
+    });
+</script>
+</body>
+</html>
